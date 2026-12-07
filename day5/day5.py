@@ -1,5 +1,4 @@
-# recursively try every command on the given input. if limit is a positive number,
-# it will only try that number of commands in total
+# run command on the given input
 def push_button(input : int, command : str):
     # run the command        
     output = 0
