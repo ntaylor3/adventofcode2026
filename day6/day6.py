@@ -57,11 +57,9 @@ for edge in edges:
 # complete the top row by finding the next edge light connected to the previous one
 for i in range(side - 2):
     currentLight = topRow[i+1]
-    #print("Current light: " + str(currentLight))
     for connection in lights[currentLight]:
         if connection not in topRow and (connection in edges or connection in corners):
             topRow.append(connection)
-            #print("Next edge found: " + str(connection))
             break
 
 # build subsequent rows by looking for the final connected light we haven't already seen
@@ -108,9 +106,3 @@ for x in range(4):
     # otherwise, rotate the grid again
     else:
         rows = rotate_grid(rows)
-
-    
-
-
-
-
