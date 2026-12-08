@@ -4,8 +4,11 @@ start = int(f.readline().split(": ")[1])
 length = int(f.readline().split(": ")[1])
 
 n = 1
-while len(seed) < length + start:
-    seed += seed[n-1:n+n-1][::-1]
+while len(seed) < length + start - n:
+
+    substring = seed[0:n]
+    seed += substring[::-1]
+    seed = seed[1:] # slice front off the string we no longer need
     n += 1
 
-print("Part 1: " + seed[start-1:start+length-1])
+print("Part 1: " + seed[start-n:start-n+length])
